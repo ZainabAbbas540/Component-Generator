@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vite + React</title>
+    
+    <!-- UI ENGINE ANTI-FLICKER SCRIPT START -->
+    <script>
+      (function() {
+        const KEY = 'genui-engine-settings-v2';
+        const getAccentHSL = (a) => ({p:'262 84% 59%',b:'217 91% 60%',g:'142 71% 45%',o:'35 92% 55%'}[a[0]]||'262 84% 59%');
+        const getLayoutFactor = (d) => ({c:0.85,m:1,s:1.15}[d[0]]||1);
+        
+        let settings = { theme: 'light', accent: 'purple', layoutDensity: 'comfortable', fontFamily: 'sans', contrast: 'normal', dyslexiaFont: false };
+        try {
+          const saved = JSON.parse(localStorage.getItem(KEY));
+          if (saved) { Object.assign(settings, saved); } 
+          else {
+            settings.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            settings.contrast = window.matchMedia('(prefers-contrast: more)').matches ? 'high' : 'normal';
+          }
+        } catch (e) {}
+
+        const root = document.documentElement;
+        root.classList.add(settings.theme);
+        root.setAttribute('data-contrast', settings.contrast);
+        root.setAttribute('data-font', settings.dyslexiaFont ? 'dyslexic' : settings.fontFamily);
+        root.style.setProperty('--accent-hsl', getAccentHSL(settings.accent));
+        root.style.setProperty('--layout-factor', getLayoutFactor(settings.layoutDensity));
+      })();
+    </script>
+    <!-- SCRIPT END -->
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&family=Inter:wght@400;500;700;800&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script type="module" crossorigin src="/assets/index-seHk2kRO.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Cc3swKi8.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  background-color: var(--primary-bg);
+  color: #fff;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+/* src/App.css */
+
+:root {
+  /* --- Core Design Tokens --- */
+  --accent-color: hsl(var(--accent-hsl));
+  --font-scale-factor: 1.0; /* Default value */
+  --border-radius-base: 0.75rem; /* Default value */
+
+  /* --- Base Font Size --- */
+  /* We use the scale factor on the root html element */
+  font-size: calc(16px * var(--font-scale-factor));
+  
+  --primary-bg: #f9fafb; /* Light mode default */
+  --secondary-bg: #ffffff;
+  --tertiary-bg: #f3f4f6;
+  --text-color: #1f2937;
+  --border-color: #e5e7eb;
+}
+
+html.dark {
+  --primary-bg: #09090B;
+  --secondary-bg: #141319;
+  --tertiary-bg: #17171C;
+  --text-color: #f9fafb;
+  --border-color: #27272a;
+}
+
+body {
+  background-color: var(--primary-bg);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* --- MOTION CONTROL --- */
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  animation-duration: 1ms !important;
+  transition-duration: 1ms !important; /* Disables transitions */
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important; /* Disables smooth scrolling */
+}
+
+/* --- COMPONENT STYLING EXAMPLES --- */
+.icon, .my-card, .my-button {
+  border-radius: var(--border-radius-base);
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+}
+
+.my-button {
+  background-color: var(--accent-color);
+  color: white;
+  padding: 0.75rem 1.5rem;
+}
+
+/* Now all your rem units will scale automatically with the font size! */
+h1 {
+  font-size: 2.5rem; /* Will be 2.5 * 16px * scale_factor */
+}
+p {
+  font-size: 1rem; /* Will be 1 * 16px * scale_factor */
+}

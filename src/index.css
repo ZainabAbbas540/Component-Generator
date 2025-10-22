@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+@layer base {
+  :root {
+    /* --- Define All Design Tokens --- */
+    --accent-hsl: 262 84% 59%;
+    --layout-factor: 1.0; /* For spacing */
+    
+    /* --- Spacing System --- */
+    --space-1: calc(0.25rem * var(--layout-factor));
+    --space-2: calc(0.5rem * var(--layout-factor));
+    --space-4: calc(1rem * var(--layout-factor));
+    --space-6: calc(1.5rem * var(--layout-factor));
+    --space-8: calc(2rem * var(--layout-factor));
+
+    /* --- Typography System --- */
+    --font-sans: 'Inter', sans-serif;
+    --font-serif: 'Lora', serif;
+    --font-mono: 'Inconsolata', monospace;
+    --font-dyslexic: 'OpenDyslexic', sans-serif; /* Add fallback */
+
+    /* --- Light Theme (Default) --- */
+    --primary-bg: #f9fafb;
+    --secondary-bg: #ffffff;
+    --text-color: #1f2937;
+    --border-color: #e5e7eb;
+  }
+
+  html.dark {
+    /* --- Dark Theme --- */
+    --primary-bg: #09090B;
+    --secondary-bg: #141319;
+    --text-color: #e4e4e7;
+    --border-color: #27272a;
+  }
+
+  /* --- High Contrast Mode --- */
+  html[data-contrast="high"] {
+    --primary-bg: #000000;
+    --secondary-bg: #000000;
+    --text-color: #ffffff;
+    --border-color: #ffffff;
+  }
+  html[data-contrast="high"].light {
+     --primary-bg: #ffffff;
+     --secondary-bg: #ffffff;
+     --text-color: #000000;
+     --border-color: #000000;
+  }
+
+  /* --- Font Family Application --- */
+  html[data-font="sans"] { font-family: var(--font-sans); }
+  html[data-font="serif"] { font-family: var(--font-serif); }
+  html[data-font="mono"] { font-family: var(--font-mono); }
+  html[data-font="dyslexic"] { font-family: var(--font-dyslexic); }
+
+  /* Base body styles */
+  body {
+    background-color: var(--primary-bg);
+    color: var(--text-color);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* Example of using spacing variables */
+  .card-padding {
+    padding: var(--space-6);
+  }
+  .element-gap {
+    gap: var(--space-4);
+  }
+}
